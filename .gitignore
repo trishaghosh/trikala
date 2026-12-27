@@ -1,0 +1,21 @@
+# Local working files and the old, numbered camera copies
+/*.jpg
+/*.jpeg
+/*.png
+/private/
+/originals/
+/drafts/
+*.heic
+*.dng
+*.psd
+*.zip
+*.bundle
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.env*
+*.pem
+*.key
+node_modules/
