@@ -1,5 +1,5 @@
-# Write a web copy without EXIF (including GPS), XMP, IPTC or JPEG comments.
-# Leave the original, colour profile and compressed image data alone.
+# Copy the primary JPEG still. Discard private metadata and appended media.
+# Keep the original, colour profile and compressed still image data intact.
 param(
     [Parameter(Mandatory)][string]$Source,
     [Parameter(Mandatory)][ValidatePattern('^[a-z0-9]+(-[a-z0-9]+)*$')][string]$Work,
@@ -29,14 +29,26 @@ try {
         while ($bytes[$i] -eq 255) { $i++ }
         $marker = $bytes[$i]
         if ($marker -eq 0xda) {
-            # Start of scan. Copy the remaining compressed data byte for byte.
-            $out.Write($bytes, $start, $bytes.Length - $start)
+            # An Android Motion Photo can carry a complete movie after the
+            # first end-of-image marker. Search past the scan header only.
+            $scan = $i + 1 + 256 * $bytes[$i+1] + $bytes[$i+2]
+            $cursor = $scan
+            do {
+                $cursor = [Array]::IndexOf($bytes, [byte]255, $cursor)
+                if ($cursor -lt 0 -or $cursor + 1 -ge $bytes.Length) { throw 'Missing JPEG end marker.' }
+                $cursor++
+            } while ($bytes[$cursor] -ne 0xd9)
+            $out.Write($bytes, $start, $cursor + 1 - $start)
             break
         }
         $length = 256 * $bytes[$i+1] + $bytes[$i+2]
         $end = $i + 1 + $length
         if ($length -lt 2 -or $end -gt $bytes.Length) { throw 'Invalid JPEG length.' }
-        if ($marker -notin 0xe1,0xed,0xfe) { $out.Write($bytes, $start, $end - $start) }
+        $isICC = $marker -eq 0xe2 -and $length -ge 14 -and
+            [Text.Encoding]::ASCII.GetString($bytes, $i+3, 11) -ceq 'ICC_PROFILE'
+        if ($marker -lt 0xe0 -or $marker -in 0xe0,0xee -or $isICC) {
+            $out.Write($bytes, $start, $end - $start)
+        }
         $start = $end
     }
     $folder = Join-Path (Join-Path (Split-Path $PSScriptRoot) 'images') $Work

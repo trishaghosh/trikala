@@ -1,6 +1,6 @@
 # trikalā · Works in clay
 
-[Gallery](https://trishaghosh.github.io/trikala/) · [Blue Rim study](https://trishaghosh.github.io/trikala/vessel.html?work=blue-rim) · [Edit the catalogue](works.js)
+[Gallery](https://trishaghosh.github.io/trikala/) · [Photo archive](PHOTOS.md) · [Blue Rim study](https://trishaghosh.github.io/trikala/vessel.html?work=blue-rim) · [Edit the catalogue](works.js)
 
 Trisha’s ceramics gallery and studio journal. The initial Blue Rim drawing is an AI-generated study based on a photograph. Its title, notes and material descriptions are provisional.
 
@@ -12,6 +12,12 @@ cd trikala
 ```
 
 Open **index.html** in a modern browser with JavaScript enabled. All photos, illustrations, lettering and the fish mark are local. No build, server, login or package install is needed. You can also [download the ZIP](https://github.com/trishaghosh/trikala/archive/refs/heads/main.zip), extract it, and open the same file.
+
+## Find existing photos
+
+Start with the [photo archive](PHOTOS.md). Each folder groups views of a piece, set or studio session. To feature an archived work, reuse its folder name as the ID in **works.js**. For example, `rust-bottle` uses `images/rust-bottle/cover.jpg`. To include another view in its journal, set `"photo": "view-02.jpg"` on the entry.
+
+Photos are public on GitHub even when they are absent from the gallery. To archive new images without changing the gallery, add a link for each file in **PHOTOS.md**, for example `[2](images/rust-bottle/view-02.jpg)`. Stage **PHOTOS.md** alongside the new images. The site check accepts images linked from either **works.js** or **PHOTOS.md**.
 
 ## Add a work
 
@@ -82,7 +88,7 @@ Use double quotes, separate objects with commas and leave the last object withou
 
 ## Optional Windows photo import
 
-From the repository folder in PowerShell, this command makes a new cover from a JPEG, stripping standard EXIF/GPS, XMP, IPTC and comment headers without recompressing it. It leaves the source intact. Choose a different output name for each process photo. Export an upright JPEG first if your camera relies on rotation metadata.
+From the repository folder in PowerShell, this command copies a JPEG's primary still without recompressing it. It omits standard EXIF/GPS, XMP, IPTC and comment headers, extra HDR images and appended motion clips. It leaves the source intact. Choose a different output name for each process photo. Export an upright JPEG first if your camera relies on rotation metadata.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tools\Import-Photo.ps1 -Source "C:\Photos\lotus.jpg" -Work lotus-bowl

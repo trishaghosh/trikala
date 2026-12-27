@@ -36,6 +36,18 @@ foreach ($work in $works) {
         $images += "images/$($work.id)/$file"
     }
 }
+# A photo can belong to the public archive before it has a gallery entry.
+$archive = Get-Content -LiteralPath (Join-Path $root 'PHOTOS.md') -Raw -Encoding UTF8
+foreach ($link in [regex]::Matches($archive, '\]\((images/[^)]+)\)')) {
+    $target = $link.Groups[1].Value
+    if ($target.EndsWith('/')) {
+        if (!(Test-Path -LiteralPath (Join-Path $root $target) -PathType Container)) {
+            throw "Missing archive folder: $target"
+        }
+    } else {
+        $images += $target
+    }
+}
 $actual = foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'images') -File -Recurse) {
     $path = $file.FullName.Substring($root.Length + 1).Replace('\','/')
     if ($path -cnotin $images) { throw "Unreferenced file in images: $path" }
