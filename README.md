@@ -122,7 +122,7 @@ GitHub Pages serves **main → / (root)**. A successful push to main triggers a 
 - **works.js** and **images/** hold the public catalogue.
 - **index.html** and **vessel.html** provide the gallery and study layouts.
 - **gallery.js** renders the catalogue. **ink.js** handles colour themes and the photo viewer.
-- **mark.svg** is the fish. The wordmark is inline SVG in both HTML headers. **style.css** controls presentation.
+- **trikala-cobalt.svg** is the default wordmark on warm cream. The palette controls switch to **trikala-madder.svg** or **trikala-olive.svg**. **mark.svg** is the fish in the footer and browser tab. **style.css** controls presentation.
 - **tools/** contains the optional Windows helpers.
 
 Everything pushed here is public, including earlier commits. Keep camera rolls, working files and credentials outside Git. Please ask Trisha before reusing photographs, illustrations or branding.

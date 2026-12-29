@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="864" height="322" viewBox="0 0 864 322" role="img" aria-labelledby="title desc">
+  <title id="title">trikalā</title>
+  <desc id="desc">Paired woven borders on t and l. A single-colour fish forms the i beneath a solid dot encircled by a contrasting ring. The accent colour repeats on the final macron.</desc>
+  <defs>
+    <path id="woven-band" fill-rule="evenodd" d="M0 0 H28 V24 H0 Z
+      M3 12 l5 -5 5 5 -5 5 Z M15 12 l5 -5 5 5 -5 5 Z"/>
+    <path id="a" fill-rule="evenodd" d="
+      M572 103 Q600 82 636 82 C679 82 698 101 698 140
+      V215 Q698 234 710 229 L712 232 Q705 248 690 248
+      Q670 248 669 219 Q650 249 612 249
+      C579 249 561 232 561 206 C561 176 586 165 626 153
+      Q658 144 669 135 C669 105 657 92 633 92
+      Q601 92 577 132 H574 Z
+      M669 147 C641 165 591 164 591 204 C591 225 604 236 624 236
+      C650 236 669 215 669 190 Z"/>
+  </defs>
+  <g fill="#223F88" fill-rule="evenodd" transform="translate(0 46)">
+    <path id="t" d="M22 92 Q56 80 83 38 H87 V86 H126 L123 97 H87 V149 H59 V97 H22 Z
+      M59 181 H87 V203 C87 244 145 238 145 195 H157 C157 226 134 249 96 249 Q59 249 59 207 Z"/>
+    <use xlink:href="#woven-band" x="59" y="153"/>
+    <path id="r" transform="translate(-23 0)" d="M151 99 L196 82 V126 C209 96 231 76 265 84
+      L258 119 H254 C238 95 196 119 196 161 V214
+      Q196 237 218 241 V245 H166 V241 Q168 235 168 214 V124 Q168 105 151 103 Z"/>
+    <g id="i" transform="translate(269 0)">
+      <circle cx="0" cy="43" r="13"/>
+      <circle cx="0" cy="43" r="21" fill="none" stroke="#BC4D2B" stroke-width="5"/>
+      <path id="fish" fill="#BC4D2B" d="M0 80 C-26 108 -26 149 -5 210 Q-10 230 -29 245
+        Q-11 245 0 231 Q12 245 29 245 Q11 230 5 210 C25 157 30 111 0 80 Z
+        M-2 104 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0 Z
+        M-14 116 Q0 126 14 116 Q0 135 -14 116 Z
+        M-14 130 Q-7 136 0 130 Q7 136 14 130 Q8 143 0 136 Q-8 143 -14 130 Z
+        M-13 143 Q-6 149 0 143 Q6 149 13 143 Q7 156 0 149 Q-7 156 -13 143 Z
+        M-11 156 Q0 165 11 156 Q0 175 -11 156 Z
+        M0 171 Q-6 180 0 193 Q6 180 0 171 Z"/>
+    </g>
+    <path id="k-stem" d="M296 -8 L341 -24 V214 Q341 237 358 241 V245 H304 V241
+      Q313 236 313 214 V16 Q313 -2 296 -4 Z"/>
+    <path id="k-arm" d="M337 174 L410 106 Q426 90 402 89 V85 H465 V89
+      Q445 93 424 112 L339 190 Z"/>
+    <path id="k-leg" d="M355 167 L376 150 C427 211 457 248 505 232 L526 244 C440 267 410 230 355 167 Z"/>
+    <use xlink:href="#a" x="-89" y="0"/>
+    <path id="l" d="M620 -8 L665 -24 V149 H637 V16 Q637 -2 620 -4 Z
+      M637 181 H665 V214 Q665 237 676 241 V245 H626 V241 Q637 236 637 214 Z"/>
+    <use xlink:href="#woven-band" x="637" y="153"/>
+    <use xlink:href="#a" x="122" y="0"/>
+    <path fill="#BC4D2B" transform="translate(0 0)" d="M715 42 H816 L813 55 H712 Z"/>
+  </g>
+</svg>

@@ -1,5 +1,8 @@
 const tones=document.querySelectorAll('[data-tone]');
+const wordmarks=['trikala-cobalt.svg','trikala-madder.svg','trikala-olive.svg'];
 function ink(i){
+ if(!['0','1','2'].includes(i))i='0';
+ document.querySelector('.brand img').setAttribute('src',wordmarks[i]);
  document.documentElement.dataset.ink=i;
  tones.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tone===i));
  document.querySelectorAll('a[href*=".html"]').forEach(a=>{

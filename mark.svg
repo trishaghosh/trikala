@@ -1,1 +1,14 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 66" fill="none" stroke="#ac4025" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 35Q41 -8 86 30Q100 14 115 12Q101 31 115 52Q100 49 86 35Q43 72 5 35Z M32 17Q50 32 31 49 M40 13Q57 31 40 51 M48 14Q63 1 77 6L68 19 M47 51Q57 62 76 60L67 46"/><circle cx="24" cy="33" r="4" fill="#ac4025"/><path d="M54 24Q73 32 54 41Q47 32 54 24Z M69 32h9 M96 31h9"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="235 14 68 238" fill="#223F88" fill-rule="evenodd">
+  <g id="i" transform="translate(269 0)">
+      <circle cx="0" cy="43" r="13"/>
+      <circle cx="0" cy="43" r="21" fill="none" stroke="#BC4D2B" stroke-width="5"/>
+      <path id="fish" fill="#BC4D2B" d="M0 80 C-26 108 -26 149 -5 210 Q-10 230 -29 245
+        Q-11 245 0 231 Q12 245 29 245 Q11 230 5 210 C25 157 30 111 0 80 Z
+        M-2 104 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0 Z
+        M-14 116 Q0 126 14 116 Q0 135 -14 116 Z
+        M-14 130 Q-7 136 0 130 Q7 136 14 130 Q8 143 0 136 Q-8 143 -14 130 Z
+        M-13 143 Q-6 149 0 143 Q6 149 13 143 Q7 156 0 149 Q-7 156 -13 143 Z
+        M-11 156 Q0 165 11 156 Q0 175 -11 156 Z
+        M0 171 Q-6 180 0 193 Q6 180 0 171 Z"/>
+    </g>
+</svg>

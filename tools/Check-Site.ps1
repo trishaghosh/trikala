@@ -64,7 +64,7 @@ $actual = foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'images'
 foreach ($path in $images) {
     if ($path -cnotin $actual) { throw "Missing image or incorrect capitalisation: $path" }
 }
-foreach ($path in 'index.html','vessel.html','gallery.js','ink.js','style.css','mark.svg') {
+foreach ($path in 'index.html','vessel.html','gallery.js','ink.js','style.css','mark.svg','trikala-cobalt.svg','trikala-madder.svg','trikala-olive.svg') {
     if (!(Test-Path -LiteralPath (Join-Path $root $path) -PathType Leaf)) { throw "Missing $path" }
 }
 Write-Output "OK: $($ids.Count) works, $entries journal entries, $($actual.Count) images."
