@@ -1,13 +1,29 @@
-// Gallery order is top to bottom. See README.md for a copyable journal example.
+// Gallery sorts by takenAt, newest first. Put tied photos in the desired order.
 window.trikala = [
   {
+    "id": "fluted-bottle",
+    "takenAt": "2026-12-07",
+    "title": "Fluted bottle",
+    "alt": "Vertical fluting on a narrow unglazed bottle",
+    "layout": "portrait",
+    "position": "50% 36%"
+  },
+  {
+    "id": "concentric-rings",
+    "takenAt": "2026-12-07",
+    "title": "Concentric rings",
+    "alt": "White and clay-coloured circles on a fitted lid"
+  },
+  {
     "id": "pool-of-blue",
+    "takenAt": "2026-07-10T18:03:36",
     "title": "Pool of blue",
     "alt": "A hand holding a bowl with ripples of blue glaze inside",
     "position": "50% 35%"
   },
   {
     "id": "blue-rim",
+    "takenAt": "2026-02-01T17:45:50",
     "title": "Blue Rim",
     "alt": "Speckled brown vessel with a pale blue rim",
     "cover": "cutout.png",
@@ -35,53 +51,53 @@ window.trikala = [
   },
   {
     "id": "nested-bowls",
+    "takenAt": "2025-12-14T18:29:04",
     "title": "Nested bowls",
     "alt": "Two olive and red bowls with undulating rims"
   },
   {
-    "id": "concentric-rings",
-    "title": "Concentric rings",
-    "alt": "White and clay-coloured circles on a fitted lid"
-  },
-  {
     "id": "four-faces",
+    "takenAt": "2025-12-14T18:54:20",
     "title": "Four faces",
     "alt": "Four small expressive bowls in teal, grey, cobalt and yellow",
     "layout": "wide"
   },
   {
-    "id": "fluted-bottle",
-    "title": "Fluted bottle",
-    "alt": "Vertical fluting on a narrow unglazed bottle"
-  },
-  {
     "id": "blue-tide",
+    "takenAt": "2026-06-18T18:15:23",
     "title": "Blue tide",
     "alt": "A blue glazed dish with a pale ring around its centre"
   },
   {
     "id": "iron-brown",
+    "takenAt": "2026-02-01T17:49:26",
     "title": "Iron brown",
     "alt": "Two dark glazed vessels catching the light"
   },
   {
     "id": "folded-light",
+    "takenAt": "2026-04-24T22:33:10",
     "title": "Folded light",
     "alt": "Warm light glowing through the folds of a ceramic lamp"
   },
   {
     "id": "red-dots",
+    "takenAt": "2025-12-14T17:51:24",
     "title": "Red dots",
     "alt": "Red dots and ridges on a handled cup"
   },
   {
     "id": "long-dish",
+    "takenAt": "2026-02-01T17:44:20",
     "title": "Long dish",
-    "alt": "An elongated shallow dish with a pale interior and red edge"
+    "alt": "An elongated shallow dish with a pale interior and red edge",
+    "layout": "wide"
   },
   {
     "id": "layers",
+    "takenAt": "2026-02-19",
     "title": "Layers",
-    "alt": "A tall clay vessel with a rippling layered surface"
+    "alt": "A tall clay vessel with a rippling layered surface",
+    "layout": "portrait"
   }
 ];

@@ -32,7 +32,11 @@
 
   const grid = document.getElementById('works');
   if (grid) {
-    works.forEach((work, index) => {
+    // Local ISO capture dates sort lexically. Preserve catalogue order for ties.
+    const newestFirst = [...works].sort((a, b) =>
+      (b.takenAt || '').localeCompare(a.takenAt || '')
+    );
+    newestFirst.forEach((work, index) => {
       const hasJournal = work.journal?.length;
       const a = add(grid, 'a');
       a.href = hasJournal ? page(work) : asset(work, work.cover);

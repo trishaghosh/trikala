@@ -18,7 +18,14 @@ foreach ($work in $works) {
     }
     $ids += $work.id
     if (!$work.title -or !$work.alt) { throw "Missing title or alt for $($work.id)" }
-    if ($work.layout -and $work.layout -cnotin 'wide','cutout') { throw "Unknown layout for $($work.id)" }
+    if ($work.layout -and $work.layout -cnotin 'wide','portrait','cutout') { throw "Unknown layout for $($work.id)" }
+    if ($work.takenAt) {
+        $date = [datetime]::MinValue
+        if (![datetime]::TryParseExact($work.takenAt, [string[]]@('yyyy-MM-dd','yyyy-MM-ddTHH:mm:ss'),
+            [cultureinfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$date)) {
+            throw "Invalid takenAt for $($work.id). Use YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss."
+        }
+    }
     $files = @('cover.jpg')
     if ($work.cover) { $files = @($work.cover) }
     if ($work.illustration) { $files += $work.illustration }

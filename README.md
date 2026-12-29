@@ -23,11 +23,12 @@ Photos are public on GitHub even when they are absent from the gallery. To archi
 
 1. In your clone, run `git pull --ff-only` before editing. If you already have work in progress, save and commit it first.
 2. Choose a short, permanent ID such as `lotus-bowl`. Create **images/lotus-bowl/** and add a web-ready **cover.jpg**. Keep originals and private notes outside this public repository. Check that the photo has no location data or private details.
-3. Open **works.js**. Insert the following object immediately after the opening `[` to put the piece first. Keep the comma between this object and the next one. Save the file as UTF-8.
+3. Open **works.js**. Insert the following object after the opening `[` and set `takenAt` to the cover photo’s capture date. Keep the comma between this object and the next one. Save the file as UTF-8.
 
 ```json
 {
   "id": "lotus-bowl",
+  "takenAt": "2026-12-20",
   "title": "Lotus Bowl",
   "alt": "A shallow green bowl with a scalloped rim"
 }
@@ -42,6 +43,7 @@ For the same example, replace the small object above with this one and put **thr
 ```json
 {
   "id": "lotus-bowl",
+  "takenAt": "2026-12-20",
   "title": "Lotus Bowl",
   "alt": "A shallow green bowl with a scalloped rim",
   "study": "Study 02 / 2026",
@@ -71,7 +73,9 @@ For the same example, replace the small object above with this one and put **thr
 }
 ```
 
-**The order in the file is the display order.** A non-empty `journal` automatically links the gallery tile to `vessel.html?work=lotus-bowl`. The gallery’s Journal link opens the first work with entries. Other journals are linked below the entries. Add as many stages as you like to the same array. No new HTML page is needed.
+**The gallery starts with the newest cover at the top right and runs right to left across each row.** Equal dates keep their file order. Undated works appear last. Use the original photo’s timestamp before importing it, since the web copy omits EXIF metadata.
+
+A non-empty `journal` automatically links the gallery tile to `vessel.html?work=lotus-bowl`. The gallery’s Journal link opens the first work in the file with entries. Other journals are linked below the entries. Journal stages stay in the order you write them. No new HTML page is needed.
 
 ### Catalogue reference
 
@@ -80,8 +84,9 @@ Use double quotes, separate objects with commas and leave the last object withou
 | Field | Purpose |
 | --- | --- |
 | `id`, `title`, `alt` | Required. Unique folder/URL ID, gallery title and image description. Keep the ID stable when renaming a piece. |
+| `takenAt` | Camera-local capture date such as `2026-12-20` or `2026-12-20T14:30:00`. Update this when replacing a cover. |
 | `cover` | Defaults to `cover.jpg`. A different filename such as `bowl.png` is allowed. |
-| `layout`, `position` | Optional `wide` for a two-column photo or `cutout` for a transparent vessel. Optional crop position such as `50% 35%`. |
+| `layout`, `position` | Optional `wide` for a landscape photo, `portrait` for a taller row or `cutout` for a transparent vessel. Optional crop position such as `50% 35%`. |
 | `study`, `description`, `facts` | Optional study label, introduction and label/value pairs for the artwork page. |
 | `illustration`, `illustrationAlt` | Optional drawing filename and description. The cover appears if no drawing is available. |
 | `journal` | Ordered list of entries. Each needs `title` and `text`. Add `date`, `photo`, `alt`, a close-up `detail` image or a `next` reflection if useful. |
